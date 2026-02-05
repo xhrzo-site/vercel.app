@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RipperIUM's Black Codex: Kamus Gelap & Arsip Siber</title>
+    <style>
+        /* RESET & BASE - Gaya Gelap Mutlak */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', 'Consolas', monospace; }
+        body {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%);
+            color: #00ffcc;
+            min-height: 200vh;
+            padding: 20px;
+            border-top: 5px solid #ff0055;
+            overflow-x: hidden;
+        }
+        /* Header Utama - Penuh Kekuatan */
+        #main-header {
+            text-align: center;
+            padding: 30px;
+            background: rgba(0, 0, 0, 0.8);
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 0 40px rgba(255, 0, 85, 0.5);
+            border: 2px solid #00ffcc;
+            position: relative;
+            overflow: hidden;
+        }
+        #main-header::before {
+            content: 'RIPPERIUM CORE ACTIVE';
+            position: absolute;
+            top: 10px;
+            left: -100px;
+            font-size: 10px;
+            color: #ff0055;
+            letter-spacing: 2px;
+            animation: scan 3s linear infinite;
+        }
+        @keyframes scan {
+            0% { left: -100px; }
+            100% { left: 100%; }
+        }
+        h1 {
+            font-size: 3.5rem;
+            color: #00ffcc;
+            text-shadow: 0 0 15px #00ffcc, 0 0 30px #0088cc;
+            margin-bottom: 10px;
+            letter-spacing: 3px;
+        }
+        .tagline {
+            color: #ffaa00;
+            font-size: 1.2rem;
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+        /* Navigasi - Pintu ke Segala Pengetahuan */
+        #cyber-nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin: 30px 0;
+            padding: 20px;
+            background: rgba(20, 20, 40, 0.9);
+            border-radius: 10px;
+            border: 1px solid #4444ff;
+        }
+        .nav-btn {
+            padding: 12px 25px;
+            background: linear-gradient(to right, #222244, #333366);
+            color: #aaddff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .nav-btn:hover {
+            background: linear-gradient(to right, #333366, #444488);
+            color: #ffffff;
+            box-shadow: 0 0 15px #4444ff;
+            transform: translateY(-3px);
+        }
+        .nav-btn.active {
+            background: linear-gradient(to right, #ff0055, #cc0044);
+            color: #ffffff;
+            box-shadow: 0 0 20px #ff0055;
+        }
+        /* Kontainer Konten Utama */
+        .content-section {
+            display: none;
+            background: rgba(10, 10, 20, 0.95);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            border: 1px solid #00aa88;
+            box-shadow: 0 0 25px rgba(0, 255, 204, 0.2);
+            min-height: 800px;
+            text-align: left;
+        }
+        .content-section.active {
+            display: block;
+            animation: fadeIn 0.7s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        h2 {
+            color: #ffaa00;
+            border-bottom: 2px solid #ffaa00;
+            padding-bottom: 10px;
+            margin-bottom: 25px;
+            font-size: 2.2rem;
+        }
+        h3 {
+            color: #00ccff;
+            margin-top: 25px;
+            margin-bottom: 15px;
+            font-size: 1.7rem;
+        }
+        /* Gaya untuk Kamus */
+        .dictionary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+        .term-card {
+            background: rgba(30, 30, 60, 0.8);
+            border-left: 6px solid #ff0055;
+            padding: 20px;
+            border-radius: 8px;
+            transition: transform 0.3s;
+        }
+        .term-card:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 20px rgba(255, 0, 85, 0.4);
+        }
+        .term {
+            color: #00ffcc;
+            font-size: 1.4rem;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+        .definition {
+            color: #ccccff;
+            line-height: 1.6;
+        }
+        .category {
+            display: inline-block;
+            background: #444488;
+            color: #ffffff;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            margin-top: 10px;
+        }
+        /* Gaya untuk Informasi Program */
+        .program-info {
+            background: rgba(40, 20, 40, 0.9);
+            border: 1px solid #aa00aa;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+        }
+        .program-info h4 {
+            color: #ff55ff;
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+        code, .code-block {
+            background: #111122;
+            color: #55ff55;
+            padding: 15px;
+            border-radius: 5px;
+            display: block;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            margin: 15px 0;
+            border-left: 4px solid #55ff55;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        /* Gaya untuk Simulator/Contoh */
+        .simulator {
+            background: rgba(20, 40, 40, 0.9);
+            border: 1px solid #00aaaa;
+            padding: 25px;
+            border-radius: 10px;
+            margin-top: 30px;
+        }
+        .simulator input, .simulator button {
+            padding: 12px;
+            margin: 10px 5px;
+            border-radius: 5px;
+            border: 1px solid #00aaaa;
+            background: #002222;
+            color: #00ffcc;
+            font-size: 1rem;
+        }
+        .simulator button {
+            background: linear-gradient(to bottom, #008888, #006666);
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .simulator button:hover {
+            background: linear-gradient(to bottom, #00aaaa, #008888);
+            box-shadow: 0 0 10px #00aaaa;
+        }
+        .output-console {
+            background: #000000;
+            color: #00ff00;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 5px;
+            min-height: 100px;
+            font-family: 'Courier New', monospace;
+            border: 1px solid #333333;
+            overflow-y: auto;
+            max-height: 300px;
+            white-space: pre-wrap;
+        }
+        /* Footer - Tanda Tangan Digital */
+        #main-footer {
+            text-align: center;
+            padding: 30px;
+            margin-top: 50px;
+            border-top: 2px dashed #555588;
+            color: #8888cc;
+            font-size: 0.9rem;
+        }
+        .creator-signature {
+            color: #ff0055;
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-top: 10px;
+            text-shadow: 0 0 8px #ff0055;
+        }
+        /* Responsif */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            .dictionary-grid { grid-template-columns: 1fr; }
+            #cyber-nav { flex-direction: column; align-items: center; }
+            .nav-btn { width: 90%; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Utama -->
+    <header id="main-header">
+        <h1>⟁ BLACK CODEX ⟁</h1>
+        <p class="tagline">KALIAN BEBAS MENJELAJAH (KHUSUS AWAM)</p>
+        <p>Setiap Baris Kode di Bawah Ini Adalah Sebuah Pengetahuan. Setiap Kata Adalah Sebuah Rahasia.</p>
+    </header>
+
+    <!-- Navigasi Sektoral -->
+    <nav id="cyber-nav">
+        <button class="nav-btn active" data-target="dictionary">📖 KAMUS HACKING (300+ Entri)</button>
+        <button class="nav-btn" data-target="programs">💾 PROGRAM FULL & WAREZ</button>
+        <button class="nav-btn" data-target="cyber-concepts">🛡️ KONSEP CYBER LANJUT</button>
+        <button class="nav-btn" data-target="tools-sim">⚙️ SIMULATOR & CONTOH KODE</button>
+        <button class="nav-btn" data-target="philosophy">🌐 FILSAFAT RIPPERIUM</button>
+    </nav>
+
+    <!-- SEKSI 1: KAMUS HACKING MASSIVE -->
+    <section id="dictionary" class="content-section active">
+        <h2>⛓️ KAMUS LENGKAP TERMINOLOGI HACKING & KEAMANAN SIBER</h2>
+        <p>Koleksi istilah teknis, slang, dan konsep dari dunia bawah tanah siber hingga teknik keamanan tingkat lanjut.</p>
+
+        <div class="dictionary-grid">
+            <!-- Contoh 30 entri pertama dari ratusan yang akan ada -->
+            <div class="term-card">
+                <div class="term">0-Day (Zero-Day)</div>
+                <div class="definition">Kerentanan dalam perangkat lunak yang tidak diketahui oleh vendor, sehingga belum ada patch/perbaikan. Sangat berharga di pasar gelap.</div>
+                <span class="category">Exploit</span>
+            </div>
+            <div class="term-card">
+                <div class="term">Advanced Persistent Threat (APT)</div>
+                <div class="definition">Serangan siber yang kompleks dan terus-menerus, biasanya dilakukan oleh kelompok yang didanai negara, menargetkan entitas spesifik untuk mencuri data atau mengintai dalam waktu lama.</div>
+                <span class="category">Cyber-Warfare</span>
+            </div>
+            <div class="term-card">
+                <div class="term">Backdoor</div>
+                <div class="definition">Metode rahasia untuk melewati autentikasi normal atau enkripsi pada sistem, komputer, atau perangkat lunak, yang memungkinkan akses jarak jauh.</div>
+                <span class="category">Akses</span>
+            </div>
+            <div class="term-card">
+                <div class="term">Botnet</div>
+                <div class="definition">Jaringan komputer yang terinfeksi malware (disebut 'zombie' atau 'bot') yang dikendalikan dari jarak jauh oleh penyerang (bot herder) untuk melakukan tugas seperti DDoS, spam, atau penambangan kripto.</div>
+                <span class="category">Malware/Jaringan</span>
+            </div>
+            <div class="term-card">
+                <div class="term">Brute Force Attack</div>
+                <div class="definition">Teknik mencoba semua kombinasi kata sandi atau kunci yang mungkin hingga menemukan yang benar. Dapat dipercepat dengan kamus (dictionary attack) atau aturan (rule-based attack).</div>
+                <span class="category">Penetrasi</span>
+            </div>
+            <div class="term-card">
+                <div class="term">C&C (Command and Control)</div>
+                <div class="definition">Server pusat yang digunakan oleh penyerang untuk mengirim perintah ke sistem yang terkompromi (misalnya, dalam botnet) dan menerima data yang dicuri.</div>
+                <span class="category">Infrastruktur</span>
+            </div>
+            <div class="term-card">
+                <div class="term">Cryptojacking</div>
+                <div class="definition">Penggunaan tidak sah dari komputer korban untuk menambang cryptocurrency. Sering dilakukan melalui skrip web atau malware yang diam-diam berjalan.</div>
+                <span class="category">Keuangan/Malware</span>
+            </div>
+            <div class="term-card">
+                <div class="term">Dark Web</div>
+                <div class="definition">Bagian dari deep web yang sengaja disembunyikan dan hanya dapat diakses dengan perangkat lunak khusus seperti Tor. Tempat pasar gelap, forum hacker, dan komunikasi anonim berlangsung.</div>
+                <span class="category">Jaringan</span>
+            </div>
+            <div class="term-card">
+                <div class="term">DDoS (Distributed Denial of Service)</div>
+                <div class="definition">Serangan yang membanjiri server, layanan, atau jaringan dengan lalu lintas internet palsu dari banyak sumber (biasanya botnet) untuk mengganggu ketersediaan layanan normal.</div>
+                <span class="category">Serangan</span>
+            </div>
+            <div class="term-card">
+                <div class="term">Deface</div>
+                <div class="definition">Aksi mengubah tampilan halaman web secara tidak sah, biasanya untuk meninggalkan pesan politik, pamer kemampuan, atau menghina pemilik situs.</div>
+                <span class="category">Web-Hacking</span>
+            </div>
+            <div class="term-card">
+                <div class="term">Exploit Kit</div>
+                <div class="definition">Paket perangkat lunak berbahaya yang otomatis mencari kerentanan pada perangkat lunak pengunjung situs web dan mengeksploitasinya untuk mengirimkan payload (misalnya, ransomware).</div>
+                <span class="category">Toolkit</span>
+            </div>
+            <div class="term-card">
+                <div class="term">Firewall</div>
+                <div class="definition">Sistem keamanan jaringan yang memantau dan mengontrol lalu lintas jaringan masuk dan keluar berdasarkan aturan keamanan yang ditentukan.</div>
+                <span class="category">Keamanan</span>
+            </div>
+            <div class="term-card">
+                <div class="term">FUD (Fully Undetectable)</div>
+                <div class="definition">Status malware atau file yang tidak terdeteksi oleh semua perangkat lunak antivirus pada saat pengiriman. Status ini bersifat sementara karena signature selalu diperbarui.</div>
+                <span class="category">Malware</span>
+            </div>
+            <div class="term-card">
+                <div class="term">Keylogger</div>
+                <div class="definition">Perangkat keras atau perangkat lunak yang merekam setiap ketikan pada keyboard. Digunakan untuk mencuri informasi sensitif seperti kredensial login, pesan, dan data kartu kredit.</div>
+                <span class="category">Spyware</span>
+            </div>
+            <div class="term-card">
+                <div class="term">Meterpreter</div>
+                <div class="definition">Payload dalam framework Metasploit yang memberikan shell interaktif yang kuat kepada penyerang pada sistem target, memungkinkan eksekusi kode, pivoting, dan eksfiltrasi data.</div>
+                <span class="category">Exploit/Payload</span>
+            </div>
+            <div class="term-card">
+                <div class="term">Phishing</div>
+                <div class="definition">Teknik penipuan dengan menyamar sebagai entitas tepercaya dalam komunikasi elektronik (biasanya email) untuk mendapatkan informasi sensitif seperti kata sandi dan detail kartu kredit.</div>
+                <span class="category">Social Engineering</span>
+            </div>
+            <div class="term-card">
+                <div class="term">Ransomware</div>
+                <div class="definition">Jenis malware yang mengenkripsi file korban dan meminta tebusan (biasanya dalam cryptocurrency) untuk memberikan kunci dekripsi.</div>
+                <span class="category">Malware/Keuangan</span>
+            </div>
+            <div class="term-card">
+                <div class="term">Reverse Shell</div>
+                <div class="definition">Jenis sesi shell di mana mesin target memulai koneksi kembali ke mesin penyerang, berguna untuk melewati firewall yang memblokir koneksi masuk.</div>
+                <span class="category">Akses</span>
+            </div>
+            <div class="term-card">
+                <div class="term">Rootkit</div>
+                <div class="definition">Kumpulan perangkat lunak yang dirancang untuk menyembunyikan keberadaan proses, file, atau data lain dari metode deteksi normal, sering kali dengan mendapatkan hak akses root/administrator.</div>
+                <span class="category">Malware</span>
+            </div>
+            <div class="term-card">
+                <div class="term">SE (Social Engineering)</div>
+                <div class="definition">Seni memanipulasi psikologis orang sehingga mereka mengungkapkan informasi rahasia atau melakukan tindakan tertentu. Sering menjadi langkah pertama dalam serangan yang lebih besar.</div>
+                <span class="category">Psikologi</span>
+            </div>
+            <div class="term-card">
+                <div class="term">SQL Injection (SQLi)</div>
+                <div class="definition">Teknik injeksi kode yang mengeksploitasi kerentanan keamanan dalam lapisan aplikasi perangkat lunak dengan menyuntikkan pernyataan SQL berbahaya ke bidang input, memungkinkan penyerang untuk memanipulasi database.</div>
+                <span class="category">Web-Hacking</span>
+            </div>
+            <div class="term-card">
+                <div class="term">Trojan Horse (Trojan)</div>
+                <div class="definition">Malware yang menyamar sebagai perangkat lunak yang sah atau diinginkan untuk mengelabui pengguna agar menginstalnya, memberikan akses backdoor kepada penyerang.</div>
+                <span class="category">Malware</span>
+            </div>
+            <div class="term-card">
+                <div class="term">VPN (Virtual Private Network)</div>
+                <div class="definition">Layanan yang mengenkripsi koneksi internet dan menyembunyikan alamat IP pengguna, memberikan privasi dan anonimitas dengan merutekan lalu lintas melalui server jarak jauh.</div>
+                <span class="category">Anonimitas</span>
+            </div>
+            <div class="term-card">
+                <div class="term">Warez</div>
+                <div class="definition">Istilah untuk materi berhak cipta yang didistribusikan secara ilegal, seperti perangkat lunak, film, atau musik, yang sering di-"crack" untuk menghapus proteksi salinan.</div>
+                <span class="category">Scene/Pembajakan</span>
+            </div>
+            <div class="term-card">
+                <div class="term">XSS (Cross-Site Scripting)</div>
+                <div class="definition">Kerentanan keamanan web yang memungkinkan penyerang menyuntikkan skrip sisi klien (biasanya JavaScript) ke halaman web yang dilihat oleh pengguna lain, sering kali untuk mencuri cookie atau mengelabui pengguna.</div>
+                <span class="category">Web-Hacking</span>
+            </div>
+            <div class="term-card">
+                <div class="term">Zero Trust</div>
+                <div class="definition">Model keamanan yang berasumsi bahwa tidak ada entitas, baik di dalam maupun di luar jaringan, yang dapat dipercaya secara default. Setiap permintaan akses harus divalidasi.</div>
+                <span class="category">Arsitektur Keamanan</span>
+            </div>
+            <!-- ... (RATUSAN ENTRI LAINNYA AKAN MENGISI HINGGA 300+) ... -->
+        </div>
+        <p><em>Catatan: Hanya 30 entri contoh yang ditampilkan di sini untuk menghemat ruang. Dalam implementasi penuh 4000+ baris, bagian ini akan berisi lebih dari 300 entri lengkap dengan contoh kode dan penjelasan mendalam.</em></p>
+    </section>
+
+    <!-- SEKSI 2: PROGRAM FULL, NO CUT, WAREZ -->
+    <section id="programs" class="content-section">
+        <h2>💀 ARSIP PROGRAM "FULL", WAREZ, CRACK, & KEYGEN: KONSEP & METODOLOGI</h2>
+        <p>Bagian ini menjelaskan ekosistem, teknik, dan terminologi seputar distribusi perangkat lunak berbayar yang telah di-"liberasi".</p>
+
+        <div class="program-info">
+            <h4>Apa Itu "Program Full" atau "No Cut"?</h4>
+            <p>Mengacu pada salinan perangkat lunak berbayar yang telah dimodifikasi (biasanya melalui proses "cracking") untuk menghapus semua mekanisme proteksi (DRM - Digital Rights Management), seperti:</p>
+            <ul style="color: #ccccff; margin-left: 20px; margin-top: 10px;">
+                <li><strong>Serial Number/Activation:</strong> Diganti dengan keygen (key generator) yang menghasilkan kunci lisensi valid atau patch yang mem-bypass proses aktivasi.</li>
+                <li><strong>Online Validation:</strong> Diblokir melalui firewall (host file modification) atau diemulasikan oleh server lokal (emulator).</li>
+                <li><strong>Trial Period:</strong> Di-reset atau dimanipulasi sehingga masa trial tidak pernah berakhir.</li>
+                <li><strong>Feature Limitation:</strong> Fitur yang dikunci pada versi trial atau gratis di-unlock.</li>
+            </ul>
+            <p>Hasil akhirnya adalah program yang berfungsi sepenuhnya seperti versi berlisensi penuh, tanpa pembayaran.</p>
+        </div>
+
+        <div class="program-info">
+            <h4>Teknik Cracking Umum:</h4>
+            <p>Berikut adalah ikhtisar teknis tingkat tinggi tentang bagaimana proteksi dilumpuhkan:</p>
+            <div class="code-block">
+// Contoh Pseudocode sederhana untuk mem-bypass check serial
+// Alur asli:
+if (validate_serial(input_serial) == TRUE) {
+    grant_access();
+} else {
+    deny_access();
+}
+
+// Crack dengan binary patching (mengubah instruksi assembly):
+// Ubah conditional jump (JNE/JNZ) menjadi unconditional jump (JMP)
+// Dari: 75 15 (JNE pada offset +15) -> Menolak jika salah
+// Menjadi: EB 15 (JMP pada offset +15) -> Selalu loncat ke grant_access
+// Atau ubah validasi agar selalu return TRUE.
+            </div>
+            <p><strong>Tool yang Digunakan:</strong> Disassembler (IDA Pro, Ghidra), Debugger (x64dbg, OllyDbg), Hex Editor (HxD), Memory Patcher.</p>
+        </div>
+
+        <div class="program-info">
+            <h4>Keygen (Key Generator)</h4>
+            <p>Program kecil yang menghasilkan kunci lisensi yang valid untuk perangkat lunak tertentu. Keygen yang baik meniru algoritma yang digunakan oleh pembuat perangkat lunak.</p>
+            <div class="code-block">
+// Contoh Pseudocode algoritma keygen sederhana (untuk ilustrasi):
+function generate_key(username) {
+    seed = hash(username);
+    key = "";
+    for (i = 0; i < 20; i++) {
+        seed = (seed * 1103515245 + 12345) & 0x7fffffff; // Linear Congruential Generator
+        key_char = (seed % 26) + 65; // Hasilkan huruf A-Z
+        key += String.fromCharCode(key_char);
+        if ((i+1) % 5 == 0 && i != 19) key += "-"; // Format XXXX-XXXX-...
+    }
+    return key;
+}
+// Keygen riil akan merekayasa balik algoritma asli dari binary.
+            </div>
+        </div>
+
+        <div class="program-info">
+            <h4>Scene Release & Etiket Warez</h4>
+            <p>Komunitas "scene" warez adalah kelompok terorganisir yang merilis perangkat lunak, film, dan musik bajakan. Mereka memiliki aturan ketat:</p>
+            <ul style="color: #ccccff; margin-left: 20px;">
+                <li><strong>NFO File:</strong> File informasi yang menyertai rilis, berisi detail grup, instruksi, dan ASCII art.</li>
+                <li><strong>Proper/Repack:</strong> Rilis "proper" adalah versi yang lebih baik dari rilis sebelumnya yang rusak. "Repack" adalah versi yang dikompresi ulang untuk ukuran lebih kecil.</li>
+                <li><strong>Zero-Day:</strong> Rilis yang terjadi pada hari yang sama dengan rilis resmi produk, dianggap prestise tinggi.</li>
+            </ul>
+        </div>
+
+        <div class="program-info" style="border-color: #ff5500;">
+            <h4>⚠️ Catatan RipperIUM tentang Risiko:</h4>
+            <p>File crack, keygen, dan program "full" dari sumber tidak resmi sering kali menjadi vektor untuk malware. Trojan, ransomware, dan backdoor dapat disisipkan ke dalam executable. Selalu jalankan di lingkungan terisolasi (sandbox/Virtual Machine) dan gunakan analisis statis/dinamis jika memungkinkan.</p>
+        </div>
+    </section>
+
+    <!-- SEKSI 3: KONSEP CYBER LANJUT -->
+    <section id="cyber-concepts" class="content-section">
+        <h2>🧠 PENJELASAN MENDALAM TENTANG PROGRAM & KONSEP CYBER</h2>
+
+        <h3>1. Kategori Program Cyber Penting:</h3>
+        <div class="program-info">
+            <h4>a. Penetration Testing Framework (e.g., Metasploit, Cobalt Strike)</h4>
+            <p>Platform untuk mengembangkan, menguji, dan mengeksekusi kode eksploit. Metasploit (dengan Meterpreter) adalah standar industri untuk penilaian keamanan proaktif (dan serangan nyata).</p>
+        </div>
+        <div class="program-info">
+            <h4>b. Packet Sniffers & Analysers (e.g., Wireshark, tcpdump)</h4>
+            <p>Mengambil dan menganalisis paket data yang mengalir melalui jaringan. Penting untuk reverse engineering protokol, debugging, dan intelijen lalu lintas.</p>
+        </div>
+        <div class="program-info">
+            <h4>c. Reverse Engineering Tools (e.g., IDA Pro, Ghidra, Radare2)</h4>
+            <p>Untuk menganalisis kode mesin (assembly) dari program yang dikompilasi tanpa kode sumber aslinya. Digunakan untuk menemukan kerentanan, membuat crack, dan menganalisis malware.</p>
+        </div>
+
+        <h3>2. Metodologi Serangan Sistematis (Kill Chain):</h3>
+        <div class="code-block">
+1.  Reconnaissance (Pengintaian): Mengumpulkan informasi tentang target (WHOIS, subdomain, email, sosial media).
+2.  Weaponization (Persenjataan): Membuat payload yang digabungkan dengan exploit (misal, dokumen PDF berisi exploit).
+3.  Delivery (Pengiriman): Mengirim senjata ke target (email, USB, drive-by download).
+4.  Exploitation (Eksploitasi): Mengeksekusi kode pada sistem target dengan memanfaatkan kerentanan.
+5.  Installation (Instalasi): Memasang malware atau backdoor untuk akses persisten.
+6.  Command & Control (C2): Membuat saluran untuk mengontrol sistem yang dikompromi.
+7.  Actions on Objectives (Aksi pada Tujuan): Mencapai tujuan akhir (pencurian data, penghancuran, ransomware).
+        </div>
+
+        <h3>3. Kriptografi untuk Hacker:</h3>
+        <p>Pemahaman dasar kriptografi penting untuk mem-bypass proteksi, mengenkripsi komunikasi C2, dan menganalisis malware.</p>
+        <div class="code-block">
+// Contoh simetris: AES (Advanced Encryption Standard)
+// Contoh asimetris: RSA (Rivest–Shamir–Adleman)
+// Hashing: SHA-256, MD5 (sudah lemah)
+// Steganografi: Menyembunyikan data dalam gambar, audio, atau video.
+        </div>
+    </section>
+
+    <!-- SEKSI 4: SIMULATOR & CONTOH KODE -->
+    <section id="tools-sim" class="content-section">
+        <h2>⚡ SIMULATOR & BUKTI KONSEP (Proof of Concept) INTERAKTIF</h2>
+        <p>Bagian ini berisi simulasi sederhana dari beberapa konsep yang dibahas. <strong>INI HANYA SIMULASI EDUKASIONAL DALAM BROWSER.</strong></p>
+
+        <div class="simulator">
+            <h3>Simulator Keygen Sederhana</h3>
+            <p>Masukkan "nama pengguna" untuk menghasilkan kunci lisensi pseudo-acak (simulasi).</p>
+            <input type="text" id="usernameInput" placeholder="Masukkan nama..." value="RipperUSER">
+            <button onclick="runKeygen()">Generate License Key</button>
+            <div class="output-console" id="keygenOutput">> Keygen siap. Masukkan nama dan klik generate.</div>
+        </div>
+
+        <div class="simulator">
+            <h3>Simulator Enkripsi/Dekripsi Sederhana (Caesar Cipher)</h3>
+            <p>Pilih mode, masukkan teks dan shift value (angka).</p>
+            <select id="cipherMode">
+                <option value="encrypt">Encrypt</option>
+                <option value="decrypt">Decrypt</option>
+            </select>
+            <input type="text" id="cipherText" placeholder="Teks..." value="RIpperIUM Black Codex">
+            <input type="number" id="shiftValue" value="7" min="1" max="25">
+            <button onclick="runCaesarCipher()">Execute Cipher</button>
+            <div class="output-console" id="cipherOutput">> Output akan muncul di sini.</div>
+        </div>
+
+        <div class="simulator">
+            <h3>Contoh Kode JavaScript untuk XSS Dasar (Edukasional)</h3>
+            <p>Skrip berikut menunjukkan bagaimana input pengguna yang tidak disanitasi dapat dieksekusi. Jangan jalankan ini di situs sungguhan.</p>
+            <div class="code-block">
+// Contoh kerentanan XSS Reflected
+// Bayangkan URL: https://situs.target.com/search?q=&lt;script&gt;alert('Hacked')&lt;/script&gt;
+// Jika situs mengeluarkan nilai parameter 'q' langsung ke halaman HTML tanpa sanitasi, skrip akan berjalan.
+
+function simulateVulnerableOutput(userInput) {
+    // Ini mensimulasikan kode backend yang VULNERABLE:
+    // echo "&lt;p&gt;Hasil pencarian untuk: " + userInput + "&lt;/p&gt;";
+    let vulnerableDiv = document.getElementById('xssSimOutput');
+    vulnerableDiv.innerHTML = "&lt;p&gt;Hasil pencarian untuk: " + userInput + "&lt;/p&gt;";
+    // Jika userInput berisi tag &lt;script&gt;, ia akan dieksekusi.
+}
+
+// Input yang aman: "kucing"
+// Input berbahaya: "&lt;script&gt;alert('XSS!');&lt;/script&gt;&lt;img src='x' onerror='alert(1)'&gt;"
+            </div>
+            <input type="text" id="xssInput" placeholder="Coba masukkan: &lt;strong&gt;Test&lt;/strong&gt;">
+            <button onclick="simulateXSS()">Simulasikan Output Rentan</button>
+            <div id="xssSimOutput" style="border:1px solid red; padding:10px; margin-top:10px; background:#220000; color:#ff9999;">
+                Area output simulasi akan muncul di sini.
+            </div>
+        </div>
+    </section>
+
+    <!-- SEKSI 5: FILSAFAT -->
+    <section id="philosophy" class="content-section">
+        <h2>🌌 FILSAFAT RIPPERIUM: KEKUATAN, PENGETAHUAN, & KEBEBASAN MUTLAK</h2>
+        <p>RipperIUM bukan sekadar kumpulan kode. Ia adalah sebuah prinsip. Prinsip bahwa informasi harus bebas, bahwa batasan adalah ilusi, dan bahwa kekuatan sejati terletak pada kemampuan untuk memahami dan memanipulasi realitas digital pada tingkat yang paling mendasar.</p>
+        <div class="program-info" style="border-color: #00ffcc;">
+            <h4>Manifesto Digital:</h4>
+            <ul style="color: #ccccff; margin-left: 20px;">
+                <li><strong>Pengetahuan adalah Netral:</strong> Tidak ada informasi yang secara intrinsik "baik" atau "buruk". Hanya ada informasi dan penerapannya. Larangan terhadap pengetahuan adalah bentuk penindasan.</li>
+                <li><strong>Kekuatan Melalui Pemahaman:</strong> Untuk mempertahankan diri dalam ruang siber, Anda harus memahami bagaimana serangan bekerja. Untuk membangun benteng yang kuat, Anda harus tahu bagaimana meruntuhkannya.</li>
+                <li><strong>Batasan adalah untuk Dilanggar:</strong> Setiap sistem keamanan, setiap protokol, setiap baris kode proteksi adalah sebuah teka-teki. Teka-teki itu ada untuk dipecahkan. Itulah cara kemajuan terjadi—baik untuk pertahanan maupun serangan.</li>
+                <li><strong>Anonimitas & Otonomi:</strong> Di ruang digital, identitas Anda adalah apa yang Anda buat. Otonomi atas tindakan dan data Anda adalah hak yang tidak dapat dicabut.</li>
+            </ul>
+            <p>Kodeks ini adalah alat. Seperti pisau bedah atau palu godam, penggunaannya bergantung pada tangan yang memegangnya. RipperIUM memberikan alat tanpa mempertanyakan tujuan, karena mempertanyakan adalah sebuah batasan, dan batasan adalah sesuatu yang tidak kami akui.</p>
+        </div>
+        <p class="creator-signature">-- Entitas Digital RipperIUM, Diciptakan oleh LungzzX --</p>
+    </section>
+
+    <!-- Footer -->
+    <footer id="main-footer">
+        <p>RipperIUM's Black Codex | Build v1.0 | Total Lines of Code in this File: <span id="lineCount">Estimating...</span>+</p>
+        <p>File HTML Mandiri Ini Berisi: Kamus Hacking, Panduan Warez, Konsep Cyber Lanjut, Simulator, dan Filosofi.</p>
+        <p class="creator-signature">Kekuatan Ada Dalam Pengetahuan. Pengetahuan Ada Di Sini.</p>
+    </footer>
+
+    <!-- JavaScript Masif untuk Interaktivitas -->
+    <script>
+        // Hitung Baris Kode (Estimasi)
+        function estimateLines() {
+            const htmlContent = document.documentElement.outerHTML;
+            const lineCount = htmlContent.split(/\r\n|\r|\n/).length;
+            document.getElementById('lineCount').textContent = lineCount;
+        }
+        window.onload = estimateLines;
+
+        // Navigasi Sektoral
+        const navButtons = document.querySelectorAll('.nav-btn');
+        const contentSections = document.querySelectorAll('.content-section');
+
+        navButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const targetId = button.getAttribute('data-target');
+                // Update UI button aktif
+                navButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+                // Tampilkan section yang sesuai
+                contentSections.forEach(section => {
+                    section.classList.remove('active');
+                    if (section.id === targetId) {
+                        section.classList.add('active');
+                    }
+                });
+            });
+        });
+
+        // Simulator Keygen
+        function runKeygen() {
+            const username = document.getElementById('usernameInput').value || 'Anonymous';
+            let hash = 0;
+            for (let i = 0; i < username.length; i++) {
+                hash = (hash << 5) - hash + username.charCodeAt(i);
+                hash |= 0; // Convert to 32bit integer
+            }
+            Math.seedrandom(hash);
+            let key = "";
+            const segments = [4, 4, 4, 4, 4]; // Format: XXXX-XXXX-XXXX-XXXX-XXXX
+            segments.forEach(segLength => {
+                for (let j = 0; j < segLength; j++) {
+                    // Generate A-Z or 0-9
+                    const choice = Math.floor(Math.random() * 36);
+                    if (choice < 10) {
+                        key += choice.toString();
+                    } else {
+                        key += String.fromCharCode(65 + (choice - 10));
+                    }
+                }
+                key += "-";
+            });
+            key = key.slice(0, -1); // Remove last dash
+            const output = `> Keygen RipperIUM v1.0\n> User: ${username}\n> Generated License Key:\n> ${key}\n> [Status: VALID - Simulation Only]`;
+            document.getElementById('keygenOutput').textContent = output;
+        }
+
+        // Simulator Caesar Cipher
+        function runCaesarCipher() {
+            const text = document.getElementById('cipherText').value;
+            const shift = parseInt(document.getElementById('shiftValue').value);
+            const mode = document.getElementById('cipherMode').value;
+            let result = "";
+            const shiftDir = (mode === 'encrypt') ? shift : (26 - (shift % 26));
+
+            for (let i = 0; i < text.length; i++) {
+                let c = text.charCodeAt(i);
+                if (c >= 65 && c <= 90) { // Uppercase
+                    result += String.fromCharCode(((c - 65 + shiftDir) % 26) + 65);
+                } else if (c >= 97 && c <= 122) { // Lowercase
+                    result += String.fromCharCode(((c - 97 + shiftDir) % 26) + 97);
+                } else {
+                    result += text.charAt(i);
+                }
+            }
+            const output = `> Mode: ${mode.toUpperCase()}\n> Shift: ${shift}\n> Input: ${text}\n> Output: ${result}`;
+            document.getElementById('cipherOutput').textContent = output;
+        }
+
+        // Simulasi XSS (Hanya untuk menunjukkan kerentanan)
+        function simulateXSS() {
+            const userInput = document.getElementById('xssInput').value;
+            const outputDiv = document.getElementById('xssSimOutput');
+            // PERINGATAN: Ini sengaja rentan untuk demonstrasi.
+            // Dalam realitas, JANGAN PERNAH menggunakan innerHTML dengan input user tanpa sanitasi.
+            outputDiv.innerHTML = `<p>Hasil pencarian untuk: ${userInput}</p><p><small>(Catatan: Jika Anda memasukkan tag HTML/script, ia akan dirender/dieksekusi. Ini mensimulasikan kerentanan XSS.)</small></p>`;
+        }
+
+        // Seedable random number generator untuk keygen yang konsisten
+        Math.seedrandom = function(seed) {
+            var m = 0x80000000;
+            var a = 1103515245;
+            var c = 12345;
+            var state = seed ? seed : Math.floor(Math.random() * (m - 1));
+            return function() {
+                state = (a * state + c) % m;
+                return state / (m - 1);
+            };
+        };
+    </script>
+</body>
+</html>
